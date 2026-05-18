@@ -1617,7 +1617,7 @@ textarea { resize: vertical; min-height: 100px; }
   /* Über uns */
   .ueber-container { grid-template-columns: 1fr; gap: 2rem; }
   .ueber-image { order: -1; }
-  .ueber-img-wrapper img { aspect-ratio: 16/9; }
+  .ueber-img-wrapper img { aspect-ratio: 3/4; max-height: 480px; }
   .ueber-badge { right: 0.5rem; bottom: 0.5rem; font-size: 0.75rem; padding: 0.6rem 1rem; }
 
   /* Highlights */
