@@ -14,6 +14,35 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Dancing+Script:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Sweet Caroline Café & Bistro",
+    "description": "Hausgemachte Kuchen, Torten und Kaffeespezialitäten von Konditormeisterin Caroline in Meerbusch Osterath.",
+    "url": "https://www.sweet-caroline-cafe.de",
+    "telephone": "+4921595322090",
+    "email": "info@sweet-caroline-cafe.de",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Ingerweg 1",
+      "addressLocality": "Meerbusch",
+      "addressRegion": "Nordrhein-Westfalen",
+      "postalCode": "40670",
+      "addressCountry": "DE"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "10:00", "closes": "17:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "10:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday","Sunday"], "opens": "10:00", "closes": "17:00" }
+    ],
+    "servesCuisine": ["Café", "Konditorei", "Bistro"],
+    "priceRange": "€€",
+    "image": "https://www.sweet-caroline-cafe.de/wp-content/uploads/2023/04/e7596c5c-2c3d-4711-b5b5-1c1019dbe0d42-e1680863597701-525x705.jpg",
+    "sameAs": ["https://www.instagram.com/sweet_caroline_cafe"]
+  }
+  </script>
 </head>
 <body>
 
@@ -423,6 +452,7 @@
             <li>✓ Individuelle Dekoration</li>
           </ul>
           <a href="#reservierung" class="btn btn-pink">Torte anfragen</a>
+          <p class="torten-hinweis">* Fondant und Marzipan Dekorationen gehören nicht zu unserem Repertoire.</p>
         </div>
       </div>
 
@@ -532,7 +562,11 @@
           <span class="time" role="cell">10:00 – 17:00 Uhr</span>
         </div>
       </div>
-      <div class="info-banner" data-aos="fade-up" data-aos-delay="100">
+      <div class="info-banner info-banner--closed" data-aos="fade-up" data-aos-delay="100">
+        <span aria-hidden="true">⚠️</span>
+        <p>Das Café bleibt geschlossen am <strong>05.–07. Juni</strong> und <strong>31.08.–11.09.</strong></p>
+      </div>
+      <div class="info-banner" data-aos="fade-up" data-aos-delay="150">
         <span aria-hidden="true">📸</span>
         <p>Aktuelle Schließzeiten und Sonderöffnungszeiten findest du auf Instagram <a href="https://www.instagram.com/sweet_caroline_cafe" target="_blank" rel="noopener noreferrer">@sweet_caroline_cafe</a></p>
       </div>
@@ -544,7 +578,13 @@
     <div class="reservierung-container" data-aos="fade-up">
       <span class="dancing-accent">Wir freuen uns auf euch</span>
       <h2>Tisch reservieren</h2>
-      <p class="reservierung-hint">Für Reservierungen am selben Tag bitten wir um telefonischen Kontakt: <a href="tel:+4921595322090">+49 (0)2159-5322090</a></p>
+      <div class="phone-reservation-banner">
+        <span class="phone-icon" aria-hidden="true">📞</span>
+        <div>
+          <strong>Liebe Gäste, für Reservierungen am selben Tag bitten wir Euch anzurufen!</strong>
+          <a href="tel:+4921595322090">+49 (0)2159-5322090</a>
+        </div>
+      </div>
       <form
         class="reservierung-form"
         action="https://formspree.io/f/YOUR_FORM_ID"
@@ -639,7 +679,14 @@
           <label for="nachricht">Nachricht (optional)</label>
           <textarea id="nachricht" name="nachricht" rows="4" placeholder="Besondere Wünsche, Allergien oder Anmerkungen..."></textarea>
         </div>
+        <div class="form-group form-checkbox">
+          <label class="checkbox-label">
+            <input type="checkbox" name="datenschutz" required>
+            <span>Ich habe die <a href="https://www.sweet-caroline-cafe.de/datenschutzerklaerung" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zur Bearbeitung meiner Reservierungsanfrage zu. *</span>
+          </label>
+        </div>
         <button type="submit" class="btn btn-pink btn-full">Reservierung anfragen</button>
+        <p class="form-confirm-note">Wir bestätigen Deine Reservierung per E-Mail.</p>
         <p class="form-success" id="form-success" role="alert" aria-live="polite">
           Vielen Dank! Wir melden uns so schnell wie möglich bei euch. 🎂
         </p>
@@ -753,7 +800,7 @@
     </div>
     <div class="footer-bottom">
       <p>© 2025 Sweet Caroline Café &amp; Bistro · Meerbusch Osterath · Alle Rechte vorbehalten</p>
-      <p><a href="#">Impressum</a> · <a href="#">Datenschutz</a></p>
+      <p><a href="https://www.sweet-caroline-cafe.de/impressum/" target="_blank" rel="noopener noreferrer">Impressum</a> · <a href="https://www.sweet-caroline-cafe.de/datenschutzerklaerung" target="_blank" rel="noopener noreferrer">Datenschutz</a></p>
     </div>
   </footer>
 
