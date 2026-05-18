@@ -1497,6 +1497,15 @@ textarea { resize: vertical; min-height: 100px; }
 
 .datepicker-popup.open { display: block; }
 
+.dp-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 26, 46, 0.4);
+  z-index: 1999;
+}
+.dp-overlay.active { display: block; }
+
 .dp-header {
   display: flex;
   align-items: center;
@@ -1601,7 +1610,7 @@ textarea { resize: vertical; min-height: 100px; }
   .hero-image-wrapper { order: 1; padding: 1rem; }
   .hero-buttons, .hero-meta { justify-content: center; }
   .hero-text { max-width: 100%; margin-left: auto; margin-right: auto; }
-  .hero-image-circle { width: 200px; height: 200px; }
+  .hero-image-circle { width: 240px; height: 240px; }
   .hero-float-card { display: none; }
   .hero-scroll { display: none; }
 
@@ -1614,6 +1623,15 @@ textarea { resize: vertical; min-height: 100px; }
   /* Highlights */
   .highlights-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
 
+  /* Speisekarte Tabs */
+  .menu-tabs { gap: 0.5rem; padding: 0 0.5rem; }
+  .tab-btn {
+    padding: 0.55rem 1rem;
+    font-size: 0.8rem;
+    flex: 1 1 calc(50% - 0.5rem);
+    text-align: center;
+  }
+
   /* Menu */
   .menu-grid { grid-template-columns: 1fr; }
 
@@ -1625,6 +1643,32 @@ textarea { resize: vertical; min-height: 100px; }
   .veranst-card--reverse { direction: ltr; }
   .veranst-img { height: 220px; }
   .veranst-content { padding: 1.75rem; }
+  .veranst-content .btn { width: 100%; text-align: center; }
+
+  /* Öffnungszeiten */
+  .hours-row { padding: 0.85rem 1.25rem; }
+
+  /* Reservierung */
+  .phone-reservation-banner {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+    align-items: center;
+  }
+  .form-row { grid-template-columns: 1fr; }
+  .reservierung-form { padding: 1.5rem; }
+  .reservierung-container h2 { font-size: clamp(1.5rem, 5vw, 2rem); }
+
+  /* Datepicker: zentriert auf Screen */
+  .datepicker-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100vw - 2rem);
+    max-width: 320px;
+    z-index: 2000;
+  }
 
   /* Kontakt */
   .kontakt-container { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -1638,20 +1682,54 @@ textarea { resize: vertical; min-height: 100px; }
   }
   .footer-brand { grid-column: 1; }
   .footer-bottom { flex-direction: column; text-align: center; }
-
-  /* Form */
-  .form-row { grid-template-columns: 1fr; }
-  .reservierung-form { padding: 1.5rem; }
 }
 
 /* 18. Responsive — Small Mobile (max 480px) */
 @media (max-width: 480px) {
+  :root {
+    --space-section: 3.5rem;
+    --fs-hero: clamp(2.2rem, 10vw, 2.8rem);
+  }
+
   .features-container   { grid-template-columns: 1fr; }
   .highlights-grid      { grid-template-columns: 1fr; }
-  .highlight-img-circle { width: 150px; height: 150px; }
+  .highlight-img-circle { width: 160px; height: 160px; }
   .ueber-pills          { justify-content: center; }
   .hero-buttons         { flex-direction: column; align-items: center; }
+  .hero-buttons .btn    { width: 100%; text-align: center; max-width: 280px; }
   .hero-meta            { flex-direction: column; align-items: center; gap: 0.5rem; }
+  .hero-image-circle    { width: 200px; height: 200px; }
+
+  /* Tabs: volle Breite auf sehr kleinen Screens */
+  .tab-btn { flex: 1 1 100%; }
+
+  /* Öffnungszeiten */
+  .hours-row { flex-direction: column; align-items: flex-start; gap: 0.2rem; padding: 0.8rem 1rem; }
+  .time       { font-weight: 600; color: var(--color-pink); }
+
+  /* Galerie */
+  .galerie-header { text-align: center; }
+
+  /* Buttons in Veranstaltungen */
+  .btn-pink { width: 100%; }
+}
+
+/* 18b. Responsive — iPhone SE / sehr kleine Screens (max 390px) */
+@media (max-width: 390px) {
+  :root {
+    --space-section: 3rem;
+    --space-container: 1rem;
+  }
+
+  .hero-badge      { font-size: 0.75rem; padding: 0.4rem 1rem; }
+  .hero-image-circle { width: 175px; height: 175px; }
+  .section-label   { font-size: 0.8rem; }
+  .ueber-pills     { gap: 0.4rem; }
+  .pill            { font-size: 0.75rem; padding: 0.3rem 0.75rem; }
+  .menu-item       { padding: 0.85rem 0; }
+  .feature-card    { padding: 1.25rem 1rem; }
+  .reservierung-form { padding: 1.25rem 1rem; }
+  .kontakt-list li { gap: 0.6rem; }
 }
 
 /* 19. Neue Elemente */

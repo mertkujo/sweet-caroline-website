@@ -371,19 +371,27 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    // Overlay für Mobile
+    const overlay = document.createElement('div');
+    overlay.className = 'dp-overlay';
+    document.body.appendChild(overlay);
+
     function open() {
       viewYear  = selDate ? selDate.getFullYear()  : new Date().getFullYear();
       viewMonth = selDate ? selDate.getMonth()      : new Date().getMonth();
       render();
       popup.classList.add('open');
       popup.setAttribute('aria-hidden','false');
+      if (window.innerWidth <= 768) overlay.classList.add('active');
     }
 
     function close() {
       popup.classList.remove('open');
       popup.setAttribute('aria-hidden','true');
+      overlay.classList.remove('active');
     }
 
+    overlay.addEventListener('click', close);
     btn.addEventListener('click', e => { e.stopPropagation(); popup.classList.contains('open') ? close() : open(); });
     document.addEventListener('click', e => {
       if (!popup.contains(e.target) && e.target !== btn && e.target !== input) close();
