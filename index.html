@@ -7,6 +7,9 @@
   <meta property="og:title" content="Sweet Caroline Café & Bistro | Meerbusch">
   <meta property="og:description" content="Hausgemachte Kuchen, Torten und Kaffeespezialitäten von Konditormeisterin Caroline in Meerbusch Osterath.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.sweet-caroline-cafe.de">
+  <meta property="og:image" content="https://www.sweet-caroline-cafe.de/wp-content/uploads/2023/04/e7596c5c-2c3d-4711-b5b5-1c1019dbe0d42-e1680863597701-525x705.jpg">
+  <link rel="canonical" href="https://www.sweet-caroline-cafe.de">
   <title>Sweet Caroline Café &amp; Bistro | Meerbusch</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,8 +87,8 @@
       <div class="hero-content" data-aos="fade-right" data-aos-duration="900">
         <span class="hero-badge">Café &amp; Bistro · Meerbusch</span>
         <h1 class="hero-headline">
-          Hausgemacht,<br>
-          <span class="headline-accent">mit Liebe.</span>
+          Konditormeisterin<br>
+          <span class="headline-accent">in Meerbusch Osterath.</span>
         </h1>
         <p class="hero-text">Hausgemachte Kuchen, Torten und Kaffeespezialitäten von Konditormeisterin Caroline — mitten in Meerbusch Osterath.</p>
         <div class="hero-buttons">
@@ -609,7 +612,7 @@
           <div class="form-group">
             <label for="datum">Wunschdatum</label>
             <div class="datepicker-wrapper">
-              <input type="text" id="datum" name="datum" placeholder="TT.MM.JJJJ" maxlength="10" autocomplete="off" inputmode="numeric" class="datepicker-input">
+              <input type="text" id="datum" name="datum" placeholder="TT.MM.JJJJ" maxlength="10" autocomplete="off" inputmode="numeric" class="datepicker-input" required>
               <button type="button" class="datepicker-btn" aria-label="Kalender öffnen" tabindex="-1">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
@@ -622,7 +625,7 @@
         <div class="form-row">
           <div class="form-group">
             <label for="uhrzeit">Uhrzeit</label>
-            <select id="uhrzeit" name="uhrzeit">
+            <select id="uhrzeit" name="uhrzeit" required>
               <option value="">Bitte wählen</option>
               <option value="10:00">10:00 Uhr</option>
               <option value="10:30">10:30 Uhr</option>
@@ -646,7 +649,7 @@
           </div>
           <div class="form-group">
             <label for="personen">Personen</label>
-            <select id="personen" name="personen">
+            <select id="personen" name="personen" required>
               <option value="">Anzahl</option>
               <option value="1">1 Person</option>
               <option value="2">2 Personen</option>

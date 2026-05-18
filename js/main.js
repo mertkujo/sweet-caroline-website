@@ -2,6 +2,19 @@
    SWEET CAROLINE CAFÉ & BISTRO — main.js
    ============================================================ */
 
+// Gesperrte Tage: Mo, Di (Ruhetag) + Betriebsferien
+function isBlockedDate(date) {
+  if (!(date instanceof Date) || isNaN(date)) return false;
+  const day = date.getDay(); // 0=So, 1=Mo, 2=Di
+  if (day === 1 || day === 2) return true;
+  const m = date.getMonth() + 1;
+  const d = date.getDate();
+  if (m === 6 && d >= 5 && d <= 7)  return true; // 05.–07. Juni
+  if (m === 8 && d === 31)           return true; // 31.08.
+  if (m === 9 && d >= 1 && d <= 11) return true; // 01.–11.09.
+  return false;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
 
   // 1. AOS Scroll Animations
@@ -115,13 +128,25 @@ document.addEventListener('DOMContentLoaded', () => {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      const action = form.getAttribute('action') || '';
+      // Pflichtfeld-Prüfung mit nativer Browser-Validierung
+      if (!form.reportValidity()) return;
 
-      // Demo-Modus: Formspree ID noch nicht gesetzt
-      if (action.includes('YOUR_FORM_ID')) {
-        showSuccess();
-        return;
+      // Datum auf gesperrte Tage prüfen
+      const datumInput = document.getElementById('datum');
+      if (datumInput && datumInput.value) {
+        const parts = datumInput.value.split('.');
+        if (parts.length === 3) {
+          const d = new Date(parseInt(parts[2]), parseInt(parts[1]) - 1, parseInt(parts[0]));
+          if (isBlockedDate(d)) {
+            datumInput.setCustomValidity('Dieses Datum ist ein Ruhetag oder Betriebsferien. Bitte wählt ein anderes Datum.');
+            form.reportValidity();
+            datumInput.setCustomValidity('');
+            return;
+          }
+        }
       }
+
+      const action = form.getAttribute('action') || '';
 
       // Echter Formspree-Submit
       try {
@@ -280,7 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (next.length === 8) {
         const d = new Date(parseInt(next.slice(4)), parseInt(mm) - 1, parseInt(dd));
-        if (!isNaN(d) && d >= new Date().setHours(0,0,0,0)) {
+        if (!isNaN(d) && d >= new Date().setHours(0,0,0,0) && !isBlockedDate(d)) {
           selDate   = d;
           viewYear  = d.getFullYear();
           viewMonth = d.getMonth();
@@ -310,12 +335,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       for (let d = 1; d <= last.getDate(); d++) {
-        const date   = new Date(viewYear, viewMonth, d);
-        const isPast = date < today;
-        const isSel  = selDate && date.toDateString() === selDate.toDateString();
-        const isTod  = date.toDateString() === today.toDateString();
-        let cls = 'dp-day' + (isSel?' dp-selected':'') + (isTod?' dp-today':'');
-        html += `<button type="button" class="${cls}" data-ts="${date.getTime()}" ${isPast?'disabled':''}>${d}</button>`;
+        const date    = new Date(viewYear, viewMonth, d);
+        const isPast  = date < today;
+        const blocked = isBlockedDate(date);
+        const isSel   = selDate && date.toDateString() === selDate.toDateString();
+        const isTod   = date.toDateString() === today.toDateString();
+        let cls = 'dp-day' + (isSel?' dp-selected':'') + (isTod?' dp-today':'') + (blocked?' dp-closed':'');
+        const title = blocked ? 'Ruhetag oder Betriebsferien' : '';
+        html += `<button type="button" class="${cls}" data-ts="${date.getTime()}" ${(isPast||blocked)?'disabled':''} ${title?`title="${title}"`:''}>${d}</button>`;
       }
 
       const total = Math.ceil((startWd + last.getDate()) / 7) * 7;
